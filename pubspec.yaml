@@ -1,0 +1,49 @@
+name: calculator
+description: "自己的桌面和移动端计算器"
+publish_to: 'none'
+
+version: 1.1.0+1
+
+environment:
+  sdk: ^3.10.7
+
+# --- 注意下面这一行，之前你漏掉了 ---
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  math_expressions: ^3.1.0
+  flutter_tts: ^4.2.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0 # 建议根据你的 SDK 版本调整为 2.0.0 或更高
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+
+  # 1. 资源文件：确保 assets 离左边有两个空格
+  assets:
+    - assets/icons/app_logo.png
+
+  # 2. 字体配置：确保 fonts 离左边有两个空格
+  fonts:
+    - family: PingFangSC
+      fonts:
+        - asset: assets/fonts/pingfangsc/PingFangSC-Light.otf
+          weight: 300
+        - asset: assets/fonts/pingfangsc/PingFangSC-Regular.otf
+          weight: 400
+        - asset: assets/fonts/pingfangsc/PingFangSC-Medium.otf
+          weight: 500
+        - asset: assets/fonts/pingfangsc/PingFangSC-Semibold.otf
+          weight: 600
+
+flutter_launcher_icons:
+  android: true        # 改成 true，直接替换默认图标，更稳
+  ios: true
+  image_path: "assets/icons/app_logo.png"
+  remove_alpha_ios: true  # 新增这一行，自动帮你去掉 iOS 图标的透明度
+  min_sdk_android: 21
